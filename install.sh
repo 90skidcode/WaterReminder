@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds SipPal, installs it to ~/Applications, and starts it at login.
+# Builds WaterReminder, installs it to ~/Applications, and starts it at login.
 set -e
 cd "$(dirname "$0")"
 
@@ -9,16 +9,16 @@ if ! command -v swiftc >/dev/null 2>&1; then
   exit 1
 fi
 
-APP="$HOME/Applications/SipPal.app"
-BIN="$APP/Contents/MacOS/SipPal"
-PLIST="$HOME/Library/LaunchAgents/com.sippal.app.plist"
+APP="$HOME/Applications/WaterReminder.app"
+BIN="$APP/Contents/MacOS/WaterReminder"
+PLIST="$HOME/Library/LaunchAgents/com.waterreminder.app.plist"
 
-echo "🔨 Building SipPal (Pragathi 💛)..."
-pkill -x SipPal 2>/dev/null || true
+echo "🔨 Building WaterReminder (Pragathi 💛)..."
+pkill -x WaterReminder 2>/dev/null || true
 mkdir -p "$APP/Contents/MacOS" "$HOME/Library/LaunchAgents"
 rm -rf "$APP/Contents/Resources"; mkdir -p "$APP/Contents/Resources"
 cp -R Resources/. "$APP/Contents/Resources/"
-swiftc -O SipPal.swift -o "$BIN" -target "$(uname -m)-apple-macos12.0" \
+swiftc -O WaterReminder.swift -o "$BIN" -target "$(uname -m)-apple-macos12.0" \
   -framework Cocoa -framework Vision -framework QuartzCore
 
 cat > "$APP/Contents/Info.plist" <<PL
@@ -26,9 +26,9 @@ cat > "$APP/Contents/Info.plist" <<PL
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>SipPal</string>
-  <key>CFBundleIdentifier</key><string>com.sippal.app</string>
-  <key>CFBundleExecutable</key><string>SipPal</string>
+  <key>CFBundleName</key><string>WaterReminder</string>
+  <key>CFBundleIdentifier</key><string>com.waterreminder.app</string>
+  <key>CFBundleExecutable</key><string>WaterReminder</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>1.0</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
@@ -42,7 +42,7 @@ cat > "$PLIST" <<PL
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>com.sippal.app</string>
+  <key>Label</key><string>com.waterreminder.app</string>
   <key>ProgramArguments</key>
   <array><string>$BIN</string></array>
   <key>RunAtLoad</key><true/>
@@ -51,12 +51,12 @@ cat > "$PLIST" <<PL
 PL
 
 # first install starts with Pragathi; a reinstall keeps the character you picked (💧 → Character)
-defaults read com.sippal.app character >/dev/null 2>&1 || defaults write com.sippal.app character -string pragathi
+defaults read com.waterreminder.app character >/dev/null 2>&1 || defaults write com.waterreminder.app character -string pragathi
 
 launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
-pkill -x SipPal 2>/dev/null || true
+pkill -x WaterReminder 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 
 
-echo "✅ SipPal installed and running. Look for 💧 in your menu bar."
+echo "✅ WaterReminder installed and running. Look for 💧 in your menu bar."
 echo "   Click 💧 → Remind me now to see it."

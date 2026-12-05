@@ -1,4 +1,4 @@
-# SipPal 💧
+# WaterReminder 💧
 
 **A water reminder for macOS where a little character walks onto your screen and asks you to drink water — in Tamil.**
 
@@ -40,14 +40,14 @@ xcode-select --install
 ## Install
 
 ```bash
-git clone https://github.com/90skidcode/SipPal.git
+git clone https://github.com/90skidcode/WaterReminder.git
 ```
 
 ```bash
-cd SipPal && bash install.sh
+cd WaterReminder && bash install.sh
 ```
 
-This builds the app into `~/Applications/SipPal.app`, starts it, and sets it to open at login.
+This builds the app into `~/Applications/WaterReminder.app`, starts it, and sets it to open at login.
 Look for **💧** in your menu bar and click **💧 → Remind me now** to see it straight away.
 
 Upgrading: pull the latest code and run `bash install.sh` again. Your settings and chosen character are kept.
@@ -93,7 +93,7 @@ When the character is on screen: click the glass or **🥛 Kudichitten!** (I dra
 
 `clips` is optional: it loads `walk/000.png…` and `sadwalk/000.png…` frame sequences. See
 `Resources/chibi/` for a complete example. Then add the folder name to the character menu in
-`SipPal.swift` (`loadCharacter` and `menuNeedsUpdate`).
+`WaterReminder.swift` (`loadCharacter` and `menuNeedsUpdate`).
 
 ## Uninstall
 
@@ -105,14 +105,14 @@ Removes the app, the login item, uploaded pictures and all settings.
 
 ## Privacy
 
-Everything stays on your Mac. SipPal makes no network requests. Settings live in
-`~/Library/Preferences/com.sippal.app.plist` and an uploaded picture in
-`~/Library/Application Support/SipPal/`.
+Everything stays on your Mac. WaterReminder makes no network requests. Settings live in
+`~/Library/Preferences/com.waterreminder.app.plist` and an uploaded picture in
+`~/Library/Application Support/WaterReminder/`.
 
 ## Project layout
 
 ```
-SipPal.swift   the whole app (AppKit + Core Animation + Vision)
+WaterReminder.swift   the whole app (AppKit + Core Animation + Vision)
 Resources/       bundled characters (8-angle PNGs + avatar.json, optional walk clips)
 install.sh       build with swiftc, install to ~/Applications, add login item
 uninstall.sh     remove everything

@@ -1,4 +1,4 @@
-// SipPal — a water reminder for macOS 💧. Default: "Appa mode" — your daughter asks you (Appa) to drink
+// WaterReminder — a water reminder for macOS 💧. Default: "Appa mode" — your daughter asks you (Appa) to drink
 // water in cute Tamil. Other characters: a 3D chibi (rigged from a Meshy .glb),
 // 8-angle turntable + real walking / sad-walking frames. Your photo or any picture can replace her.
 //
@@ -1817,7 +1817,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     var appSupport: URL {
-        let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("SipPal")
+        let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("WaterReminder")
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u
     }
@@ -1894,7 +1894,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        info(menu, "SipPal · " + characterName)
+        info(menu, "WaterReminder · " + characterName)
         let mins = max(0, Int(ceil(nextFire.timeIntervalSinceNow / 60)))
         let frac = min(1.0, Double(ml) / Double(max(goalMl, 1)))
         let bars = Int((frac * 10).rounded())
