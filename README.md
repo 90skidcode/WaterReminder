@@ -8,6 +8,11 @@ character gets sadder (and funnier) every time in a row.
 
 Native Swift, one file, no dependencies, no network, no tracking. Lives in your menu bar as 💧.
 
+<p align="center">
+  <img src="docs/characters.gif" alt="The four built-in characters turning through 8 angles: Pragathi, Appa mode, Abdul and the 3D chibi girl" width="720">
+  <br><sub>The built-in characters: Pragathi 💛 · Appa mode 👧 · Abdul · 3D chibi girl</sub>
+</p>
+
 ---
 
 ## Features
@@ -27,6 +32,11 @@ Native Swift, one file, no dependencies, no network, no tracking. Lives in your 
 - **Characters**: Pragathi 💛 (default), Appa mode 👧, a 3D chibi girl with real walk cycles, Abdul,
   or **upload any picture** — you name it, the background is removed automatically (macOS 14+) and the
   face is found so tears, crowns and flowers land in the right place.
+
+<p align="center">
+  <img src="docs/walk.gif" alt="The chibi girl's walk cycle: a happy walk after you drink, and a slow sad walk after you skip" width="360">
+  <br><sub>Real walk cycles: happy after you drink, sad after you skip</sub>
+</p>
 
 ## Requirements
 
